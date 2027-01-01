@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-cream: #FFF5EB;
+  --color-soft-pink: #FFD6E0;
+  --color-rose-pink: #FF8FAB;
+  --color-romantic-red: #E63946;
+  --color-cherry-red: #B91C3C;
+  --color-mint-green: #A8E6CF;
+  --color-chocolate: #632D38;
+  --color-lavender: #CDB4DB;
+  --color-warm-gold: #FFD700;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  min-height: 100dvh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  font-family: 'Quicksand', system-ui, sans-serif;
+}
+
+/* Subtle paper grain overlay */
+.paper-grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.045;
+  background-image: radial-gradient(rgba(99, 45, 56, 0.7) 0.55px, transparent 0.55px),
+    radial-gradient(rgba(230, 57, 70, 0.45) 0.55px, transparent 0.55px);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+}
+
+/* Cream lined diary paper */
+.diary-paper {
+  background-color: #fff9f2;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      rgba(255, 143, 171, 0.22) 32px
+    );
+  box-shadow: 0 18px 42px -12px rgba(99, 45, 56, 0.22), 0 2px 6px rgba(99, 45, 56, 0.08);
+}
+
+/* Corkboard detective texture */
+.cork-surface {
+  background-color: #c89f74;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255, 224, 185, 0.25) 0, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(120, 74, 42, 0.28) 0, transparent 42%),
+    radial-gradient(rgba(99, 45, 56, 0.16) 1px, transparent 1px),
+    radial-gradient(rgba(255, 245, 235, 0.22) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 18px 18px, 27px 27px;
+  background-position: 0 0, 0 0, 0 0, 9px 13px;
+}
+
+/* Soft handcrafted button base */
+.btn-kawaii {
+  @apply relative inline-flex items-center justify-center gap-2 rounded-full font-bold transition-transform duration-150 select-none focus:outline-none focus-visible:ring-4 focus-visible:ring-rose-pink/50 active:translate-y-0.5;
+  box-shadow: 0 5px 0 rgba(99, 45, 56, 0.18), 0 10px 20px rgba(99, 45, 56, 0.14);
+}
+
+.btn-kawaii-yes {
+  @apply btn-kawaii bg-romantic-red text-cream hover:bg-cherry-red;
+  box-shadow: 0 6px 0 #8d142d, 0 14px 28px rgba(230, 57, 70, 0.32);
+}
+
+.btn-kawaii-no {
+  @apply btn-kawaii bg-cream text-chocolate border-2 border-chocolate/20 hover:bg-soft-pink/60;
+}
+
+/* Custom polaroid tape */
+.washi-tape {
+  background: linear-gradient(135deg, rgba(255, 214, 224, 0.85), rgba(205, 180, 219, 0.78));
+  box-shadow: 0 2px 6px rgba(99, 45, 56, 0.12);
+}
+
+/* Scrollbar prettifying */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 143, 171, 0.5);
+  border-radius: 999px;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 0.9; }
+  90% { opacity: 0.85; }
+  100% {
+    transform: translateY(110vh) translateX(48px) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+.animate-petal {
+  animation: petalFall linear infinite;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
